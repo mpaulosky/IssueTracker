@@ -8,7 +8,6 @@
 // =============================================
 
 using Aspire.Hosting;
-using AppHost;
 using AppHost.Extensions;
 
 var builder = DistributedApplication.CreateBuilder(args);
@@ -21,7 +20,7 @@ var redis = builder.AddRedisCache();
 
 // Blazor UI service
 var ui = builder
-	.AddDotnetProject("ui", ProjectPaths.UI)
+	.AddUI()
 	.WithReference(mongodb)
 	.WithReference(redis);
 
