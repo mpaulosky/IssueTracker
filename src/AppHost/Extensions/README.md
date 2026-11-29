@@ -32,7 +32,7 @@ var mongodb = builder.AddMongoDBWithManagement("mongodb", "MyCustomDb");
 
 // Reference from other services
 var ui = builder
-    .AddProject<Projects.MyApp_UI>("ui")
+    .AddDotnetProject("ui", "../MyApp.UI/MyApp.UI.csproj") // relative to the AppHost's folder
     .WithReference(mongodb);
 
 var app = builder.Build();
@@ -81,7 +81,7 @@ dotnet test tests/AppHost.Tests/AppHost.Tests.csproj
 ### Requirements
 
 - .NET 10.0
-- Aspire.Hosting.MongoDB 13.0+
+- Aspire.Hosting.MongoDB 17.0+
 - MongoDB.Driver 3.5.0+
 - Docker (for MongoDB container)
 
