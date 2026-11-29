@@ -80,6 +80,7 @@ For security concerns, please review our [Security Policy](docs/SECURITY.md).
 
 | Version | Date | Title | Blog post |
 | ------- | ---- | ----- | --------- |
+| [v0.0.69](https://github.com/mpaulosky/IssueTracker/releases/tag/v0.0.69) | 2026-11-29 | build(deps): Upgrade Aspire to 17.0.0 | [Post](https://github.com/mpaulosky/IssueTracker/blob/main/docs/blogs/2026-11-29-pr-306-build-deps-upgrade-aspire-to-17-0-0.md) |
 | [v0.0.68](https://github.com/mpaulosky/IssueTracker/releases/tag/v0.0.68) | 2026-11-23 | chore(deps): Remove the central package pins no project references | [Post](https://github.com/mpaulosky/IssueTracker/blob/main/docs/blogs/2026-11-23-pr-301-chore-deps-remove-the-central-package-pins-no-project-references.md) |
 | [v0.0.67](https://github.com/mpaulosky/IssueTracker/releases/tag/v0.0.67) | 2026-11-18 | chore(sandcastle): Rename the sandbox gate to sandbox-gate.sh | [Post](https://github.com/mpaulosky/IssueTracker/blob/main/docs/blogs/2026-11-18-pr-296-chore-sandcastle-rename-the-sandbox-gate-to-sandbox-gate-sh.md) |
 | [v0.0.66](https://github.com/mpaulosky/IssueTracker/releases/tag/v0.0.66) | 2026-10-26 | chore: Re-apply the repo-ci-baseline Template | [Post](https://github.com/mpaulosky/IssueTracker/blob/main/docs/blogs/2026-10-26-pr-286-chore-re-apply-the-repo-ci-baseline-template.md) |
@@ -89,7 +90,6 @@ For security concerns, please review our [Security Policy](docs/SECURITY.md).
 | [v0.0.62](https://github.com/mpaulosky/IssueTracker/releases/tag/v0.0.62) | 2026-10-25 | chore(sandcastle): Migrate to the Baseline Template's full pipeline | [Post](https://github.com/mpaulosky/IssueTracker/blob/main/docs/blogs/2026-10-25-pr-279-chore-sandcastle-migrate-to-the-baseline-template-s-full-pipeline.md) |
 | [v0.0.61](https://github.com/mpaulosky/IssueTracker/releases/tag/v0.0.61) | 2026-10-20 | chore: Re-apply the repo-ci-baseline Template | [Post](https://github.com/mpaulosky/IssueTracker/blob/main/docs/blogs/2026-10-20-pr-274-chore-re-apply-the-repo-ci-baseline-template.md) |
 | [v0.0.60](https://github.com/mpaulosky/IssueTracker/releases/tag/v0.0.60) | 2026-10-18 | chore: Re-apply the repo-ci-baseline Template | [Post](https://github.com/mpaulosky/IssueTracker/blob/main/docs/blogs/2026-10-18-pr-272-chore-re-apply-the-repo-ci-baseline-template.md) |
-| [v0.0.59](https://github.com/mpaulosky/IssueTracker/releases/tag/v0.0.59) | 2026-10-18 | chore(deps): Have Dependabot ignore claude-code-action | [Post](https://github.com/mpaulosky/IssueTracker/blob/main/docs/blogs/2026-10-18-pr-270-chore-deps-have-dependabot-ignore-claude-code-action.md) |
 
 <!-- RELEASES_END -->
 

@@ -4,6 +4,7 @@ This directory contains concise release-review posts for merged PR releases.
 
 | Date | Title | Tags |
 | ---- | ----- | ---- |
+| 2026-11-29 | [build(deps): Upgrade Aspire to 17.0.0](2026-11-29-pr-306-build-deps-upgrade-aspire-to-17-0-0.md) | release,automation |
 | 2026-11-23 | [chore(deps): Remove the central package pins no project references](2026-11-23-pr-301-chore-deps-remove-the-central-package-pins-no-project-references.md) | release,automation |
 | 2026-11-18 | [chore(sandcastle): Rename the sandbox gate to sandbox-gate.sh](2026-11-18-pr-296-chore-sandcastle-rename-the-sandbox-gate-to-sandbox-gate-sh.md) | release,automation |
 | 2026-10-26 | [chore: Re-apply the repo-ci-baseline Template](2026-10-26-pr-286-chore-re-apply-the-repo-ci-baseline-template.md) | release,automation |
