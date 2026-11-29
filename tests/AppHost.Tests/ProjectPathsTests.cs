@@ -22,7 +22,7 @@ public class ProjectPathsTests
 	public void UI_Path_From_The_AppHost_Folder_Should_Name_The_UI_Project_Test()
 	{
 		// Arrange
-		string repoRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", ".."));
+		string repoRoot = RepoRoot.Find();
 		string expected = Path.Combine(repoRoot, "src", "UI", "IssueTracker.UI", "IssueTracker.UI.csproj");
 
 		// Act

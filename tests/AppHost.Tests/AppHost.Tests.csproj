@@ -20,6 +20,7 @@
 <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
 <PackageReference Include="Aspire.Hosting" />
 <PackageReference Include="Aspire.Hosting.MongoDB" />
+<PackageReference Include="Aspire.Hosting.Testing" />
 <PackageReference Include="MongoDB.Driver" />
 </ItemGroup>
 
