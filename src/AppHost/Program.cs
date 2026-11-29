@@ -20,7 +20,7 @@ var redis = builder.AddRedisCache();
 
 // Blazor UI service
 var ui = builder
-	.AddProject<Projects.IssueTracker_UI>("ui")
+	.AddUI()
 	.WithReference(mongodb)
 	.WithReference(redis);
 

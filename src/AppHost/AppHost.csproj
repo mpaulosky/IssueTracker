@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
@@ -9,13 +9,14 @@
 		<AnalysisLevel>latest</AnalysisLevel>
 		<Configurations>Debug;Release;Test</Configurations>
 		<LangVersion>14.0</LangVersion>
-		<!-- CI builds with -warnaserror. ASPIRE010 flags AspireUseCliBundle=false; remove once that's resolved. -->
-		<NoWarn>$(NoWarn);ASPIRE010</NoWarn>
+		<!-- The build needs the Aspire CLI bundle (the dashboard and DCP): it uses the `aspire` CLI on PATH, or sets the
+		     matching one up with `dnx aspire.cli` when `dnx` is on PATH. -->
 	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="Aspire.Hosting" />
 		<PackageReference Include="Aspire.Hosting.AppHost" />
+		<PackageReference Include="Aspire.Hosting.Dotnet" />
 		<PackageReference Include="Aspire.Hosting.MongoDB" />
 		<PackageReference Include="Aspire.Hosting.Redis" />
 		<PackageReference Include="MessagePack" />
@@ -27,10 +28,14 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\UI\IssueTracker.UI\IssueTracker.UI.csproj" IsAspireProjectResource="true" />
-		<ProjectReference Include="..\Services\IssueTracker.Services\IssueTracker.Services.csproj" IsAspireProjectResource="false" />
-		<ProjectReference Include="..\CoreBusiness\IssueTracker.CoreBusiness\IssueTracker.CoreBusiness.csproj" IsAspireProjectResource="false" />
-		<ProjectReference Include="..\PlugIns\IssueTracker.PlugIns\IssueTracker.PlugIns.csproj" IsAspireProjectResource="false" />
+		<!-- Builds the UI before the AppHost without linking it: Program.cs starts it by path (AddDotnetProject). The
+		     metadata is what Aspire.AppHost.Sdk set on every project resource before Aspire 17; without it the AppHost
+		     would compile against the UI's assembly and packages. -->
+		<ProjectReference Include="..\UI\IssueTracker.UI\IssueTracker.UI.csproj" ReferenceOutputAssembly="false"
+			SkipGetTargetFrameworkProperties="true" ExcludeAssets="all" Private="false" />
+		<ProjectReference Include="..\Services\IssueTracker.Services\IssueTracker.Services.csproj" />
+		<ProjectReference Include="..\CoreBusiness\IssueTracker.CoreBusiness\IssueTracker.CoreBusiness.csproj" />
+		<ProjectReference Include="..\PlugIns\IssueTracker.PlugIns\IssueTracker.PlugIns.csproj" />
 	</ItemGroup>
 
 </Project>

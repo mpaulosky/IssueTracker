@@ -6,6 +6,8 @@ Before running Issue Tracker locally, ensure you have:
 
 - **.NET 10 SDK** (check with `dotnet --version`, minimum: 10.0.100)
 - **Docker Desktop** (required for container provisioning)
+- **The Aspire CLI** (`aspire` on `PATH`), or the .NET SDK's folder, which holds `dnx`, on `PATH`: building the AppHost
+  needs the Aspire CLI bundle, sets it up with `dnx aspire.cli` when there's no `aspire`, and fails with ASPIRE009 without either
 - **Git** (for cloning the repository)
 - **At least 4 GB RAM** available for Docker containers
 - **Open ports**: 5000, 5001, 6379, 27017, 18888
@@ -169,7 +171,7 @@ The UI service automatically receives the connection string from Aspire:
 
 ```csharp
 var ui = builder
-  .AddProject<Projects.IssueTracker_UI>("ui")
+  .AddUI() // AddDotnetProject("ui", ProjectPaths.UI), in Extensions/UIExtensions.cs
   .WithReference(mongodb);
 ```text
 
