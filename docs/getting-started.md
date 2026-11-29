@@ -9,6 +9,8 @@ Before you begin, ensure you have the following installed:
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or later
 - [Docker Desktop](https://www.docker.com/products/docker-desktop) (required for local development — manages MongoDB via Aspire)
 - [Git](https://git-scm.com/downloads)
+- The [Aspire CLI](https://aspire.dev/get-started/install-cli/), or the .NET SDK's folder (which holds `dnx`) on `PATH`: building the
+  AppHost needs the Aspire CLI bundle, and fails with ASPIRE009 without either
 - A code editor (recommended: [Visual Studio 2022](https://visualstudio.microsoft.com/) or [VS Code](https://code.visualstudio.com/))
 
 ## Installation

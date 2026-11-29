@@ -36,7 +36,7 @@ public static class RedisExtensions
 	/// <code>
 	/// var redis = builder.AddRedisCache("redis");
 	/// var ui = builder
-	///     .AddProject&lt;Projects.IssueTracker_UI&gt;("ui")
+	///     .AddDotnetProject("ui", ProjectPaths.UI)
 	///     .WithReference(redis);
 	/// </code>
 	/// </remarks>

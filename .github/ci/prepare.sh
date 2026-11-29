@@ -26,10 +26,19 @@ sandcastle_tests() {
   bash .github/ci/sandcastle-tests.sh "$base"
 }
 
+# The build job and the test jobs whose project references the AppHost build
+# it, and its build sets up the Aspire CLI bundle with dnx (see expose-dnx.sh).
+# Every job runs this, which changes nothing where dnx is already on PATH, so
+# a new test project that references the AppHost needs no change here.
+expose_dnx() {
+  bash "$(dirname "${BASH_SOURCE[0]}")/expose-dnx.sh"
+}
+
 case "$job" in
-  build) sandcastle_tests ;;
+  build) expose_dnx; sandcastle_tests ;;
   test)
     : "$test_name"
+    expose_dnx
     # Required by AppHost's AddConnectionString("mongodb") even though the
     # web app ignores it in Testing mode. ci.yml used to set it on every test
     # job, so it still applies to every test project.

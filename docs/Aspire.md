@@ -71,7 +71,7 @@ var redis = builder.AddRedis("redis")
 
 ```csharp
 var ui = builder
-  .AddProject<Projects.IssueTracker_UI>("ui")
+  .AddDotnetProject("ui", ProjectPaths.UI)
   .WithReference(mongodb)
   .WithReference(redis);
 ```text
@@ -82,6 +82,8 @@ var ui = builder
 
 - **.NET 10 SDK** installed (check with `dotnet --version`)
 - **Docker Desktop** running (required for container provisioning)
+- **The Aspire CLI** (`aspire` on `PATH`), or the .NET SDK's folder, which holds `dnx`, on `PATH`: building the AppHost
+  needs the Aspire CLI bundle, sets it up with `dnx aspire.cli` when there's no `aspire`, and fails with ASPIRE009 without either
 - **Port availability**: Ensure ports 5000, 5001, 6379, 27017, and 18888 are available
 
 ### Start AppHost

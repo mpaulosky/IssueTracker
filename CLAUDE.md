@@ -49,6 +49,9 @@ scripts/gate.sh                                           # everything the pre-p
   `dotnet test` on Microsoft Testing Platform. Change it in the Template, not here; the next Apply overwrites it.
 - Bogus Razor errors (RZ1021 in pages the branch never touched) come from a build server another SDK started, not from
   the code: run `dotnet build-server shutdown` and build again.
+- Building the AppHost needs the Aspire CLI bundle: it uses the `aspire` on `PATH`, or sets up the matching CLI with
+  `dnx aspire.cli` when `dnx` (in the .NET SDK's folder) is on `PATH`, and fails with ASPIRE009 otherwise. CI puts the
+  SDK folder on `PATH` in `.github/ci/expose-dnx.sh`. `src/AppHost/ProjectPaths.cs` holds the paths it starts projects by.
 - Package versions live in `Directory.Packages.props` (Central Package Management). A `PackageReference` has no `Version`.
 - Builds treat warnings as errors. A `NoWarn` needs a comment saying why and when it goes away.
 - Run test projects one at a time. At the `.slnx` level the test runner can report `Zero tests ran`.
