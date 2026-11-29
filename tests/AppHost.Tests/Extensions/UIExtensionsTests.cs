@@ -37,4 +37,20 @@ public class UIExtensionsTests
 		builder.Resources.Should().ContainSingle(r => r.Name == "ui").Which.Should().BeSameAs(ui.Resource);
 		Path.GetFullPath(ui.Resource.Annotations.OfType<IProjectMetadata>().Single().ProjectPath).Should().Be(expected);
 	}
+
+	/// <summary>
+	/// Tests that AddUI with a null builder throws ArgumentNullException naming the builder.
+	/// </summary>
+	[Fact]
+	public void AddUI_With_A_Null_Builder_Should_Throw_ArgumentNullException_Test()
+	{
+		// Arrange
+		IDistributedApplicationBuilder builder = null!;
+
+		// Act
+		Func<IResourceBuilder<DotnetProjectResource>> act = () => builder.AddUI();
+
+		// Assert
+		act.Should().Throw<ArgumentNullException>().WithParameterName("builder");
+	}
 }

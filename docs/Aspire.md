@@ -71,7 +71,7 @@ var redis = builder.AddRedis("redis")
 
 ```csharp
 var ui = builder
-  .AddDotnetProject("ui", ProjectPaths.UI)
+  .AddUI() // AddDotnetProject("ui", ProjectPaths.UI), in Extensions/UIExtensions.cs
   .WithReference(mongodb)
   .WithReference(redis);
 ```text

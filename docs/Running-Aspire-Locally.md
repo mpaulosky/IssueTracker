@@ -171,7 +171,7 @@ The UI service automatically receives the connection string from Aspire:
 
 ```csharp
 var ui = builder
-  .AddDotnetProject("ui", ProjectPaths.UI)
+  .AddUI() // AddDotnetProject("ui", ProjectPaths.UI), in Extensions/UIExtensions.cs
   .WithReference(mongodb);
 ```text
 
